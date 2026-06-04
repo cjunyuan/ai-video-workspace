@@ -1,0 +1,58 @@
+cosyvoice:
+  repo: ../CosyVoice
+  conda_env: cosyvoice
+  python: /Users/hongjialin/cjunyuan/code/python/ai-video-workspace/envs/cosyvoice/bin/python
+  mode: cross_lingual
+  model_dir: pretrained_models/Fun-CosyVoice3-0.5B
+  prompt_audio: assets/prompt.wav
+  prompt_text: 河南话被称为中原官话，是中部方言之一。它听起来和普通话相似，但实际上很不一样。
+  instruct_prefix: You are a helpful assistant.<|endofprompt|>
+  auto_speed:
+    enabled: true
+    min_speed: 0.85
+    max_speed: 1.20
+    min_change: 0.05
+    fallback_chars_per_second: 4.2
+  pause:
+    enabled: true
+    min_segment_chars: 24
+    comma_ms: 180
+    colon_ms: 220
+    semicolon_ms: 260
+    sentence_ms: 420
+    ellipsis_ms: 650
+    paragraph_ms: 700
+musetalk:
+  repo: ../MuseTalk
+  conda_env: musetalk
+  python: /Users/hongjialin/cjunyuan/code/python/ai-video-workspace/envs/musetalk/bin/python
+  unet_model_path: models/musetalkV15/unet.pth
+  unet_config: models/musetalkV15/musetalk.json
+  version: v15
+  ffmpeg_path: ''
+  extra_margin: 10
+  parsing_mode: jaw
+  left_cheek_width: 90
+  right_cheek_width: 90
+  batch_size: 8
+  use_float16: false
+video:
+  fps: 5
+  work_width: 720
+  work_height: 1280
+  output_width: 720
+  output_height: 1280
+  output_scale_after_musetalk: false
+  mode: cover
+  add_subtitle: true
+  overlong_policy: reject
+  max_tts_avatar_ratio: 1.20
+subtitle:
+  max_chars_per_line: 18
+  seconds_per_line: 3.0
+  font_name: Arial
+  font_size: 42
+  primary_color: '&H00FFFFFF'
+  outline_color: '&H00000000'
+  outline: 2
+  margin_v: 60

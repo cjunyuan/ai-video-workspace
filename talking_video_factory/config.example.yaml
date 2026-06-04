@@ -1,0 +1,106 @@
+cosyvoice:
+  # CosyVoice 仓库路径。推荐和本项目同级：../CosyVoice
+  repo: "../CosyVoice"
+
+  # CosyVoice 的 conda 环境名
+  conda_env: "cosyvoice"
+
+  # 留空则使用：conda run --no-capture-output -n cosyvoice python
+  # 如果你不用 conda，可以填绝对路径，例如 /path/to/python
+  python: ""
+
+  # zero_shot: prompt_text 必须精确匹配 prompt_audio
+  # cross_lingual: 只用 prompt_audio 克隆音色，适合没有精确转写的公开视频素材
+  mode: "zero_shot"
+
+  # 相对于 CosyVoice repo 的模型目录
+  model_dir: "pretrained_models/Fun-CosyVoice3-0.5B"
+
+  # 声音参考音频和参考音频原文
+  prompt_audio: "assets/prompt.wav"
+  prompt_text: "这里填写参考音频的准确原文。"
+
+  # CosyVoice3 示例里常用的系统前缀
+  instruct_prefix: "You are a helpful assistant.<|endofprompt|>"
+
+  # 自动按“自然语音时长 / 模板视频时长”计算 CosyVoice speed。
+  # 默认按“文案有效字数 / 模板视频时长”估算语速，参考语速优先来自 prompt_audio + prompt_text。
+  auto_speed:
+    enabled: true
+    min_speed: 0.85
+    max_speed: 1.20
+    min_change: 0.05
+    fallback_chars_per_second: 4.2
+
+  # 标点停顿：按标点分段生成 TTS，并在片段之间插入静音。
+  # MuseTalk 不读文本，最终只根据带停顿的 wav 做口型同步。
+  pause:
+    enabled: true
+    min_segment_chars: 24
+    comma_ms: 180
+    colon_ms: 220
+    semicolon_ms: 260
+    sentence_ms: 420
+    ellipsis_ms: 650
+    paragraph_ms: 700
+
+musetalk:
+  # MuseTalk 仓库路径。推荐和本项目同级：../MuseTalk
+  repo: "../MuseTalk"
+
+  # MuseTalk 的 conda 环境名
+  conda_env: "musetalk"
+
+  # 留空则使用：conda run --no-capture-output -n musetalk python
+  python: ""
+
+  unet_model_path: "models/musetalkV15/unet.pth"
+  unet_config: "models/musetalkV15/musetalk.json"
+  version: "v15"
+
+  # MuseTalk v15 融合参数。嘴部边界明显时，可以微调 extra_margin / parsing_mode。
+  extra_margin: 10
+  parsing_mode: "jaw"
+  left_cheek_width: 90
+  right_cheek_width: 90
+  batch_size: 8
+  use_float16: false
+
+  # Windows 下可填 ffmpeg 所在目录，例如：
+  # ffmpeg-master-latest-win64-gpl-shared\bin
+  ffmpeg_path: ""
+
+video:
+  fps: 25
+
+  # MuseTalk 前的工作尺寸。推荐和模板素材接近，避免把 256x256 口型块放大太多。
+  work_width: 720
+  work_height: 1280
+
+  # 最终交付尺寸。需要 1080p 时，在 MuseTalk 完成后整体放大整条成片。
+  output_width: 1080
+  output_height: 1920
+  output_scale_after_musetalk: true
+
+  # cover: 铺满画布，多余裁剪；contain: 完整保留，可能有黑边
+  mode: "cover"
+
+  add_subtitle: true
+
+  # TTS 音频超过 模板视频时长 * max_tts_avatar_ratio 时的处理：
+  # reject: 直接拒绝生成并提示方案太长；loop: 沿用循环模板视频的行为
+  overlong_policy: "reject"
+  max_tts_avatar_ratio: 1.20
+
+subtitle:
+  # 简单按标点和长度切分生成 SRT；后续你也可以接 ASR 或 CosyVoice 时间戳
+  max_chars_per_line: 18
+  seconds_per_line: 3.0
+
+  # ffmpeg subtitles filter 的 force_style 样式，颜色使用 ASS 颜色格式：&HAABBGGRR
+  font_name: "Arial"
+  font_size: 56
+  primary_color: "&H00FFFFFF"
+  outline_color: "&H00000000"
+  outline: 2
+  margin_v: 80

@@ -1,0 +1,17 @@
+[project]
+name = "talking-video-factory"
+version = "0.1.0"
+description = "Generate talking-head videos from an avatar template video, text, CosyVoice TTS and MuseTalk lip sync."
+requires-python = ">=3.10"
+dependencies = [
+  "PyYAML>=6.0.1",
+  "typer>=0.12.3",
+  "rich>=13.7.1",
+  "pydantic>=2.7.0"
+]
+
+[project.scripts]
+tvf = "talking_video_factory.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]

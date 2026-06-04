@@ -1,0 +1,31 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# External upstream repositories and local runtimes.
+/CosyVoice/
+/MuseTalk/
+/envs/
+/.cache/
+
+# Local Python environments.
+**/.venv/
+**/venv/
+**/env/
+
+# Generated media and intermediate work.
+talking_video_factory/config.yaml
+talking_video_factory/assets/
+talking_video_factory/outputs/
+talking_video_factory/work/
+
+# Large model checkpoints and caches if copied under the repo later.
+**/pretrained_models/
+**/models/
+**/.cache/
+*.ckpt
+*.pth
+*.pt
+*.safetensors
+
